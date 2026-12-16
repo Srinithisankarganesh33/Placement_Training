@@ -1,0 +1,65 @@
+1)
+
+The Magical Butterfly Wings
+Difficulty Level: Easy to Intermediate
+Concepts: Nested loops, number patterns, symmetry and mathematical logic.
+
+Problem Statement
+An environmental exhibition is being organized by Arjun and Nisha to create awareness about butterfly conservation. As part of the exhibition, Nisha plans to design a digital butterfly using numbers instead of colors.
+
+The butterfly consists of two identical wings that mirror each other. Initially, each wing contains only one number, and as the design progresses towards the center, the wings gradually expand by including consecutive natural numbers. Once the wings reach their maximum size, they begin shrinking in the reverse order until the original appearance is restored.
+
+The space separating the wings gradually decreases as they expand and increases as they shrink. Arjun wants to develop a program that can generate this design for any given wing size without manually arranging the numbers.
+
+Write a Java program to help Arjun generate the required butterfly design.
+
+Input Format
+A single integer N representing the maximum number of digits in each wing.
+
+Sample Input 1
+5
+
+Sample Output 2
+1        1
+12      21
+123    321
+1234  4321
+1234554321
+1234  4321
+123    321
+12      21
+1        1
+Constraints
+1 ≤ N ≤ 9
+
+The total number of rows must be 2 × N − 1.
+
+Both wings must be mirror images of each other.
+
+The middle row must appear only once.
+
+The pattern must be generated dynamically using nested loops.
+
+Arrays, collections and built-in string repetition methods are not allowed.
+
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        for(int i=1;i<=2*n-1;i++)
+            {
+            int k=(i<=n)?i:(2*n-i);
+            for(int j=1;j<=k;j++) 
+                System.out.print(j);
+            for(int s=1;s<=2*(n-k);s++)
+                System.out.print(" ");
+            for(int j=k;j>=1;j--) 
+                System.out.print(j);
+            System.out.println();
+        }
+    }
+}
+
+
