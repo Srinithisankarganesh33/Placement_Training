@@ -1,0 +1,159 @@
+1) RAIN WATER TAPPING:(Brute force approach)
+
+i) import java.util.*;
+class Main{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        int sum=0;
+        for(int i=1;i<n-1;i++){
+        int lmax=arr[i];
+        for(int j=i-1;j>=0;j--){
+            if(lmax<arr[j]){
+                lmax=arr[j];
+            }lma
+        }
+        int rmax=arr[i];
+        for(int j=i+1;j<n;j++){
+            if(rmax<arr[j]){
+                rmax=arr[j];
+            }
+        }
+        if(lmax<rmax){
+            sum=sum+(lmax-arr[i]);
+        }
+       else{
+           sum=sum+(rmax-arr[i]);
+       }
+       System.out.println(sum);     
+    }
+}
+}
+
+O/P:
+
+10
+7 0 4 2 5 0 6 4 0 5
+6
+8
+12
+13
+19
+19
+20
+25
+25
+
+Time Complexity:O(n^2)because no of iteration 
+
+
+ii)Dynamic Programming:
+
+import java.util.*;
+class Main{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+        arr[i]=sc.nextInt();
+        }
+        int sum=0;
+        int left[]=new int[n];
+        int right[]=new int[n];
+        for(int i=1;i<n;i++)
+            left[0]=arr[0];
+            for(int i=1;i<n;i++)
+                    left[i]=Math.max(left[i-1],arr[i]);
+              right[n-1]=arr[n-1];
+              for(int i=n-2;i>=0;i--)
+                      right[i]=Math.max(right[i+1],arr[i]);
+               for(int i=0;i<n;i++){
+                   sum=sum+Math.min(left[i],right[i])-arr[i];
+               }
+                   
+       System.out.println(sum);     
+    }
+}
+
+O/P
+
+10 
+7 0 4 2 5 0 6 4 0 5
+25
+
+
+
+iii)Two Pointer Approach in array:
+
+import java.util.*;
+class Main{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        int sum=0;
+        int left=0,right=n-1,max=0;
+        while(left<right)
+            if(arr[left]<arr[right])
+            {
+                max=Math.max(max,arr[left]);
+                sum=sum+(max-arr[left]);
+                left++;
+            }
+        else
+            {
+             max=Math.max(max,arr[right]);
+             sum=sum+(max-arr[right]);
+                right--;   
+            }
+                   
+       System.out.println(sum);     
+    }
+}
+
+O/P:
+
+10
+7 0 4 2 5 0 6 4 0 5
+25
+
+Time complexity:O(n)
+
+
+iv)Move all the 0's at the end:
+
+import java.util.*;
+class Main{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+       int i=0;
+       int j=0;
+        while(j<n)
+            {
+                if(arr[j]!=0){
+                    int t=arr[i];
+                    arr[i]=arr[j];
+                    arr[j]=t;
+                    i++;
+                }
+                j++;
+            }  
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+
+
+
+
+
