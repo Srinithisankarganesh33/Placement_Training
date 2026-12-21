@@ -1,0 +1,330 @@
+1)
+
+CHECK FIVEN NUMBER IS PALINDROME OR NOT USING STRING:
+
+i)
+
+PROGRAM:
+
+import java.util.*;
+class Palindrome{
+	public static void main(String arg[]){
+		Scanner sc=new Scanner(System.in);
+		String s1=sc.nextLine();
+		String srev="";
+		for(int i=0;i<s1.length();i++)
+			srev=s1.charAt(i)+srev;
+		int flag=0;
+		for(int i=0;i<s1.length();i++){
+			if(s1.charAt(i)!=srev.charAt(i))
+			{
+				flag=1;
+				break;
+			}
+		}
+		if(flag==0)
+			System.out.println("Palindrome");
+		else
+			System.out.println("Not Palindrome");
+	}
+}
+
+O/P:
+
+madam
+Palindrome
+
+TIME COMPLEXITY:O(n)
+
+ii)
+
+PROGRAM:
+
+TWO POINTER APPROACH:
+
+import java.util.*;
+class palin {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int left=0;
+        int right=s1.length()-1;
+        int flag=0;
+        while(left<right) {
+            if(s1.charAt(left)!=s1.charAt(right)){
+                flag=1;
+                break;
+            }
+            left++;
+            right--;
+        }
+        if (flag==0)
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not Palindrome");
+    }
+}
+
+
+2)The Secret Communication Analysis
+
+Concepts: String traversal, character classification and ASCII values.
+
+Problem Statement
+
+A cybersecurity organization develops a communication monitoring system under the supervision of Dr. Alexander. Every message received by the organization contains a combination of uppercase letters, lowercase letters, numerical digits, spaces and special characters.
+
+Before transferring the messages to the investigation department, his assistant, Nandhini, must prepare a statistical report describing the composition of each message.
+
+The report must separately identify the number of uppercase letters, lowercase letters, digits, spaces and special characters present in the received message.
+
+Write a Java program to generate the required communication report.
+
+Input Format
+
+A single line containing a string S representing the received message.
+
+Output Format
+
+Print five space-separated integers representing the number of uppercase letters, lowercase letters, digits, spaces and special characters, respectively.
+
+Sample Input 1:
+
+Hello World123!
+
+Sample Output 1:
+
+2 8 3 1 1
+
+Sample Input 2:
+
+JAVA2026
+
+Sample Output 2:
+
+4 0 4 0 0
+
+Sample Input 3:
+
+hello world
+
+Sample Output 3:
+
+0 10 0 1 0
+
+Sample Input 4:
+
+12345
+
+Sample Output 4:
+
+0 0 5 0 0
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+The string contains printable ASCII characters only.
+
+Every character must belong to exactly one category.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+
+
+PROGRAM:
+
+i)
+
+import java.util.*;
+class palin{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        int upper=0;
+        int lower=0;
+        int digit=0;
+        int space=0,special=0;
+        for(int i=0;i<s.length();i++){
+             char ch = s.charAt(i);
+            if(ch>='A' && ch<='Z')
+                upper++;
+            else if(ch>='a'&&ch<='z')
+                lower++;
+            else if(ch>='0'&& ch<='9')
+                    digit++;
+            else if(ch ==' ')
+                space++;
+            else
+                special++;
+        }
+         System.out.println(upper+ " " +lower+ " " +digit+ " "+ space+" "+special);
+    }
+}
+
+O/P:
+
+Hello World123!
+2 8 3 1 1
+
+
+ii)
+
+import java.util.*;
+class palin{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        int upper=0;
+        int lower=0;
+        int digit=0;
+        int space=0,special=0;
+        for(int i=0;i<s.length();i++){
+             char ch=s.charAt(i);
+            if(Character.isUpperCase(ch))
+                upper++;
+            else if(Character.isLowerCase(ch))
+                lower++;
+            else if(Character.isDigit(ch))
+                    digit++;
+            else if(ch==' ')
+                space++;
+            else
+                special++;
+        }
+         System.out.println(upper+ " " +lower+ " " +digit+ " "+ space+" "+special);
+    }
+}
+
+3)  FREQUENCY ARRAY CONCEPT
+
+The Unique Product Identification
+
+Concepts: Character frequency and first non-repeating character.
+
+Problem Statement
+
+A manufacturing company managed by Richard assigns a textual identification code to every product. During a quality inspection, the company introduces a special identification system that selects the first character appearing exactly once in a product's code.
+
+The quality control officer, Harini, notices that some codes contain repeated characters throughout their entire length, making it impossible to identify a suitable character.
+
+Given a product identification code, determine the first character eligible for the special identification system and its original position.
+
+Input Format
+
+A single string S containing lowercase English letters.
+
+Output Format
+
+Print the first non-repeating character and its zero-based index, separated by a space.
+
+If no such character exists, print -1.
+
+Sample Input 1:
+
+leetcode
+
+Sample Output 1:
+
+l 0
+
+Sample Input 2:
+
+aabbcddee
+
+Sample Output 2:
+
+c 4
+
+Sample Input 3:
+
+aabbcc
+
+Sample Output 3:
+
+-1
+
+Sample Input 4:
+
+swiss
+
+Sample Output 4:
+
+w 1
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+S contains lowercase English letters only.
+
+The first qualifying character must be selected.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+
+PROGRAM:
+
+
+i)import java.util.*;
+class palin{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int freq[]=new int[26];
+        for(int i=0;i<s1.length();i++){
+            char ch=s1.charAt(i);
+            freq[ch-'a']++;
+        }
+        for(int i=0;i<s1.length();i++){
+              char ch=s1.charAt(i);
+            if(freq[ch-'a']==1)
+                System.out.println(ch+" "+i);
+            System.exit(0);
+            return;
+        }
+        System.out.println(-1);
+        }
+}
+
+
+O/P:
+
+leetcode
+l 0
+
+CAPITAL LETTERS
+
+ii)
+
+import java.util.*;
+class palin{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int freq[]=new int[256];
+        for(int i=0;i<s1.length();i++){
+            char ch=s1.charAt(i);
+            freq[ch]++;
+        }
+        for(int i=0;i<s1.length();i++){
+              char ch=s1.charAt(i);
+            if(freq[ch]==1)
+                System.out.println(ch+" "+i);
+            System.exit(0);
+            return;
+        }
+        System.out.println(-1);
+        }
+}
+
+
+O/P:
+
+LEETCODE
+L 0
+
