@@ -1,0 +1,141 @@
+STRING:
+
+1)
+
+import java.util.*;
+class Main{
+    public static void main(String[]args) {
+        Scanner sc=new Scanner(System.in); 
+        String s=sc.next();//nextLine kudutha space varum
+        String res="";
+        String temp="";
+        int i=0,j=0,len=s.length();
+        while(j<len){
+            char ch=s.charAt(j);
+            if(ch>='0'&&ch<='9'){
+               int lt=temp.length();//lt apdina temp oda legth
+                if(lt==0&&j<len)
+                    temp=temp+s.substring(i,j);
+                else
+                {
+                    int n=0;
+                    char ch1=s.charAt(j);
+                    while(j<len&&ch1>='0'&&ch1<='9')
+                        {
+                            n=n*10+(ch-'0');//1 asci value of 1 vanthu49
+                            j++;
+                            if(j<len)
+                                ch1=s.charAt(j);
+                        }
+                    while(n>0){
+                        res=res+temp;
+                        n--;                    
+                    }
+                    i=j;
+                    temp="";
+                }
+            }
+            else{
+                j++;
+            }
+        }
+        System.out.println(res);
+    }
+}
+
+
+
+
+O/P:
+
+abc3sa2
+abcabcabcsasa
+
+TIME COMPLEXITY:O(N+M^2)
+
+2)PANGRAM:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine().toLowerCase();
+        int freq[]=new int[26];
+        for(int i=0;i<s1.length();i++) 
+            {
+                if(s1.charAt(i)==' ')
+                    continue;
+                else
+                    freq[s1.charAt(i)-'a']++;
+            }
+        for(int i=0;i<26;i++)
+                {
+                    if(freq[i]==0)
+             System.out.println("Not Pangram");   
+                }
+            System.out.println("Pangram");
+    } 
+}
+O/P:
+
+the quick brown fox jumps over the 
+
+TIME COMPLEXITY:
+
+O(n)
+
+
+3)LEXICO GRAPHICALLY PALINDROMIC STRING:
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.next();
+        int freq[]=new int[26];
+        String s1=sc.nextLine();
+        int count=0,ind=-1;
+        for(int i=0;i<s1.length();i++){
+            freq[s1.charAt(i)-'a']++;//-a ethuku na apothan athoda corresponding index value kedaikum
+        }
+        for(int i=0;i<26;i++){
+            if(freq[i]%2!=0){
+                Count++;
+                ind=i;//odd number condition for loop vanthu
+        }
+        }
+        if(count<=1){
+             StringBuilder st=new StringBuilder();
+             StringBuilder mid=new StringBuilder();
+             StringBuilder end=new StringBuilder();
+            if(count==1)
+                mid=mid+(char)(97+ind);//ind vanthu odd oda index position...
+            freq[ind]--;
+            for(int i=0;i<26;i++)
+                {
+                    if(freq[i]!=0)
+                    {
+                        int n=freq[i]/2;
+                        while(n>0){
+                            st=st+(char)(97+i);
+                            end=(char)(97+i)end;
+                            n--;
+                        }
+                    }
+                }
+            String res=(st+mid+end);
+            System.out.println(res);
+            
+        }
+        else
+            System.out.println("Not possible");
+}
+}
+  ERROR
+
+
+
+
+
+
